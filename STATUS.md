@@ -10,7 +10,7 @@ Files:
 - `docs/ollama-setup.md` (3,019 words) — installing Ollama on Windows/Mac/Linux, first model, offline check
 - `docs/model-selection.md` (3,042 words) — choosing models by size, RAM, and task
 - `docs/private-drafting.md` (3,158 words) — private writing, prompt templates, file organization
-- `docs/backups.md` (3,016 words) — backing up models and drafts, restore drills, automation
+- `docs/backups.md` (3,012 words) — backing up models and drafts, restore drills, automation
 - `site/index.html` — landing page linking to all four guides
 - `site/ollama-setup.html`, `site/model-selection.html`, `site/private-drafting.html`, `site/backups.html` — static HTML versions of the guides
 - `site/style.css` — simple printable styles for the site
