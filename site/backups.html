@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Backups &mdash; Running AI Fully Offline | Asdale Dynamics, LLC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>4. Backing Up Your Local AI</h1>
+  <p>Keep your Ollama models and drafts safe &mdash; offline, on your own drives</p>
+  <p><a href="index.html">&larr; Back to the manual</a> &middot; <a href="#">Asdale Dynamics, LLC</a> &middot; Indiana, formed October 2026</p>
+</header>
+
+<nav class="nav">
+  <a href="index.html">Home</a>
+  <a href="ollama-setup.html">1. Ollama setup</a>
+  <a href="model-selection.html">2. Model selection</a>
+  <a href="private-drafting.html">3. Private drafting</a>
+  <a href="backups.html">4. Backups</a>
+</nav>
+
+<div class="container">
+  <article>
+
+    <h1>Backing Up Your Local AI</h1>
+
+    <p><strong>Written for beginners by Asdale Dynamics, LLC</strong><br>
+    Part of <em>The Massive AI Manual</em> series &mdash; AI explained like a friend would: plain English, step by step, never condescending.</p>
+
+    <h2>What this guide is for</h2>
+
+    <p>You have Ollama installed, models downloaded, and drafts saved. Now you want to make sure none of it disappears if your computer breaks, gets lost, or you need to reinstall everything. You want a simple, offline backup routine that does not require an account, a credit card, or uploading anything to the cloud.</p>
+
+    <p>This guide shows you how to back up your Ollama models and your writing drafts, how to restore them on the same computer or a new one, and how to make the process a habit. It assumes no technical background beyond copying and pasting.</p>
+
+    <h2>What you should back up</h2>
+
+    <p>There are two separate things to protect:</p>
+
+    <ol>
+      <li><strong>Your Ollama models</strong> &mdash; the AI files you downloaded (like <code>llama3.2</code>, <code>phi3.5</code>). These can be several gigabytes each. You can re-download them from Ollama's library anytime you have internet, but backing them up saves time and lets you work offline on a new computer.</li>
+      <li><strong>Your drafts and notes</strong> &mdash; the text files you wrote with the AI's help (emails, letters, blog posts, book drafts). These are irreplaceable. Back these up most often.</li>
+    </ol>
+
+    <p>You do not need to back up the Ollama program itself. You can always reinstall Ollama from <a href="https://ollama.com">ollama.com</a> for free.</p>
+
+    <h2>Where Ollama stores models</h2>
+
+    <p>Ollama keeps downloaded models in a hidden folder on your computer. You do not need to open it normally, but you do need to know where it is to back it up.</p>
+
+    <ul>
+      <li><strong>Windows:</strong> <code>C:\Users\&lt;YourName&gt;\.ollama\models</code></li>
+      <li><strong>Mac:</strong> <code>~/.ollama/models</code> (inside your home folder)</li>
+      <li><strong>Linux:</strong> <code>~/.ollama/models</code> or <code>/usr/share/ollama/.ollama/models</code>, depending on how you installed</li>
+    </ul>
+
+    <p>The <code>.ollama</code> folder name starts with a dot, which makes it hidden on Mac and Linux. On Windows, you may need to turn on "Show hidden files, folders, and drives" in File Explorer to see it.</p>
+
+    <p>Do not rename or move files inside this folder by hand. To remove a model safely, always use:</p>
+
+    <pre><code>ollama rm &lt;modelname&gt;</code></pre>
+
+    <h2>Backing up models by copying the folder</h2>
+
+    <p>The simplest backup is to copy the whole <code>models</code> folder to another place, like an external USB drive or a second folder on your computer.</p>
+
+    <h3>On Windows</h3>
+
+    <p>Open File Explorer. Go to:</p>
+
+    <pre><code>C:\Users\&lt;YourName&gt;\.ollama\models</code></pre>
+
+    <p>Select everything in that folder, right-click, and choose <strong>Copy</strong>. Plug in your USB drive, open it, right-click, and choose <strong>Paste</strong>. Safely eject the drive when the copy finishes.</p>
+
+    <h3>On Mac</h3>
+
+    <p>Open the Terminal. Copy the models folder to your Documents folder:</p>
+
+    <pre><code>cp -r ~/.ollama/models ~/Documents/ollama-models-backup</code></pre>
+
+    <p>To copy to a USB drive (usually mounted under <code>/Volumes</code>):</p>
+
+    <pre><code>cp -r ~/.ollama/models "/Volumes/&lt;YourUSBName&gt;/ollama-models-backup"</code></pre>
+
+    <h3>On Linux</h3>
+
+    <pre><code>cp -r ~/.ollama/models ~/Documents/ollama-models-backup</code></pre>
+
+    <p>Or to a USB drive:</p>
+
+    <pre><code>cp -r ~/.ollama/models /media/&lt;YourName&gt;/&lt;USBName&gt;/ollama-models-backup</code></pre>
+
+    <p>The <code>cp -r</code> command means "copy recursively," which copies the folder and everything inside it.</p>
+
+    <h2>Restoring models from a folder backup</h2>
+
+    <p>If you reinstall Ollama on the same computer or set it up on a new one, you can copy the backed-up <code>models</code> folder back into place.</p>
+
+    <ol>
+      <li>Install Ollama from ollama.com if it is not installed yet.</li>
+      <li>Run Ollama once so it creates a fresh <code>.ollama</code> folder.</li>
+      <li>Close Ollama.</li>
+      <li>Copy your backed-up <code>models</code> folder into <code>~/.ollama/</code> (overwriting the empty one).</li>
+      <li>Start Ollama and run:</li>
+    </ol>
+
+    <pre><code>ollama list</code></pre>
+
+    <p>You should see all your models. You can use them immediately, offline, without re-downloading.</p>
+
+    <h2>Exporting and importing individual models</h2>
+
+    <p>Ollama also has built-in commands to save one model as a single file and load it later. This is handy for sharing a model between computers without copying the whole folder.</p>
+
+    <h3>Exporting a model</h3>
+
+    <p>To save a model as a file:</p>
+
+    <pre><code>ollama save llama3.2 -o ~/Documents/llama3.2.ollama</code></pre>
+
+    <p>This creates <code>llama3.2.ollama</code> in your Documents folder. It is one file containing the model.</p>
+
+    <h3>Importing a model</h3>
+
+    <p>To load that file back into Ollama (on the same computer or a new one with Ollama installed):</p>
+
+    <pre><code>ollama load -i ~/Documents/llama3.2.ollama</code></pre>
+
+    <p>After it finishes, run <code>ollama list</code> to confirm, then <code>ollama run llama3.2</code> to use it.</p>
+
+    <p>These commands work on Windows (PowerShell or Command Prompt), Mac, and Linux. The <code>-o</code> means output (save to file), and <code>-i</code> means input (load from file).</p>
+
+    <h2>Backing up your drafts</h2>
+
+    <p>Your drafts are more important than your models because you cannot re-download them. Back them up often.</p>
+
+    <h3>The simple way</h3>
+
+    <p>Copy your <code>AI-Drafts</code> folder (or wherever you save writing) to a USB drive:</p>
+
+    <ul>
+      <li><strong>Windows:</strong> Copy the folder in File Explorer and paste it onto the USB drive.</li>
+      <li><strong>Mac:</strong> In Terminal:</li>
+    </ul>
+
+    <pre><code>cp -r ~/Documents/AI-Drafts "/Volumes/&lt;YourUSBName&gt;/AI-Drafts-backup"</code></pre>
+
+    <ul>
+      <li><strong>Linux:</strong></li>
+    </ul>
+
+    <pre><code>cp -r ~/Documents/AI-Drafts /media/&lt;YourName&gt;/&lt;USBName&gt;/AI-Drafts-backup</code></pre>
+
+    <h3>Backing up to a second folder on the same computer</h3>
+
+    <p>If you do not have a USB drive, copy your drafts to a different folder:</p>
+
+    <pre><code>cp -r ~/Documents/AI-Drafts ~/Documents/AI-Drafts-backup</code></pre>
+
+    <p>This protects you against accidental deletion, but not against a broken computer. For real protection, use a USB drive, an external hard drive, or copy the folder to another computer you own.</p>
+
+    <h2>Making a backup habit</h2>
+
+    <p>Backups only help if you actually do them. Here is a simple routine:</p>
+
+    <p><strong>After each writing session:</strong><br>
+    Save your draft files. (You are already doing this if you save to your <code>AI-Drafts</code> folder.)</p>
+
+    <p><strong>Once a week:</strong><br>
+    Copy your <code>AI-Drafts</code> folder to your USB drive or external drive.<br>
+    Verify the copy opened and your files are there.</p>
+
+    <p><strong>Once a month, or before a big change (new computer, OS reinstall):</strong><br>
+    Back up your Ollama <code>models</code> folder.<br>
+    Test <code>ollama list</code> after restoring.</p>
+
+    <h2>A simple backup script you can reuse</h2>
+
+    <p>You can save these commands in a small script file so you never have to type them from memory.</p>
+
+    <h3>On Mac and Linux</h3>
+
+    <p>Create a file named <code>backup-ai.sh</code> in your Documents folder:</p>
+
+    <pre><code>#!/bin/bash
+# Backs up Ollama models and AI drafts to a backup folder.
+# Run this with: bash backup-ai.sh
+
+MODELS_BACKUP="$HOME/Documents/ollama-models-backup"
+DRAFTS_BACKUP="$HOME/Documents/AI-Drafts-backup"
+
+echo "Backing up Ollama models..."
+cp -r "$HOME/.ollama/models" "$MODELS_BACKUP"
+
+echo "Backing up AI drafts..."
+cp -r "$HOME/Documents/AI-Drafts" "$DRAFTS_BACKUP"
+
+echo "Done. Backups are in:"
+echo "  $MODELS_BACKUP"
+echo "  $DRAFTS_BACKUP"</code></pre>
+
+    <p>Make it runnable and run it:</p>
+
+    <pre><code>chmod +x ~/Documents/backup-ai.sh
+bash ~/Documents/backup-ai.sh</code></pre>
+
+    <h3>On Windows (PowerShell)</h3>
+
+    <p>Save a file named <code>backup-ai.ps1</code> in your Documents folder:</p>
+
+    <pre><code>$modelsBackup = "$HOME\Documents\ollama-models-backup"
+$draftsBackup = "$HOME\Documents\AI-Drafts-backup"
+
+Write-Host "Backing up Ollama models..."
+Copy-Item -Path "$HOME\.ollama\models" -Destination $modelsBackup -Recurse -Force
+
+Write-Host "Backing up AI drafts..."
+Copy-Item -Path "$HOME\Documents\AI-Drafts" -Destination $draftsBackup -Recurse -Force
+
+Write-Host "Done. Backups are in:"
+Write-Host "  $modelsBackup"
+Write-Host "  $draftsBackup"</code></pre>
+
+    <p>Run it in PowerShell:</p>
+
+    <pre><code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+$HOME\Documents\backup-ai.ps1</code></pre>
+
+    <p>You only need to change the execution policy once on your computer.</p>
+
+    <h2>Moving to a new computer</h2>
+
+    <p>Here is the full checklist for taking your local AI to a new machine:</p>
+
+    <ol>
+      <li>On the old computer, back up <code>~/.ollama/models</code> and your <code>AI-Drafts</code> folder to a USB drive.</li>
+      <li>On the new computer, install Ollama from ollama.com.</li>
+      <li>Run Ollama once, then close it.</li>
+      <li>Copy the <code>models</code> folder from the USB drive into <code>~/.ollama/</code> on the new computer.</li>
+      <li>Copy your <code>AI-Drafts</code> folder to <code>~/Documents/</code> on the new computer.</li>
+      <li>Start Ollama and run <code>ollama list</code>. Your models should appear.</li>
+      <li>Run <code>ollama run llama3.2</code> to test that everything works.</li>
+    </ol>
+
+    <p>Nothing uploads to the internet during this move (except the initial Ollama download). Your models and drafts travel only on your USB drive.</p>
+
+    <h2>Testing that your backup works</h2>
+
+    <p>A backup you have never tested is not really a backup. Once in a while, do a restore drill:</p>
+
+    <ol>
+      <li>Copy your backed-up <code>models</code> folder to a temporary folder on your desktop.</li>
+      <li>Temporarily rename your real models folder:
+        <ul>
+          <li><strong>Mac/Linux:</strong> <code>mv ~/.ollama/models ~/.ollama/models-backup-test</code></li>
+          <li><strong>Windows:</strong> rename the folder in File Explorer to <code>.ollama/models-backup-test</code></li>
+        </ul>
+      </li>
+      <li>Copy your backup into place:
+        <ul>
+          <li><strong>Mac/Linux:</strong> <code>cp -r ~/Desktop/models ~/.ollama/models</code></li>
+          <li><strong>Windows:</strong> copy the backup folder back to <code>C:\Users\&lt;YourName&gt;\.ollama\models</code></li>
+        </ul>
+      </li>
+      <li>Start Ollama and run <code>ollama list</code>. If your models show up, the backup works.</li>
+      <li>When you are satisfied, delete the test folder and rename the real one back if needed.</li>
+    </ol>
+
+    <h2>How much space do backups take?</h2>
+
+    <table>
+      <tr><th>What you are backing up</th><th>Typical size</th></tr>
+      <tr><td>One small model (<code>llama3.2</code>, <code>phi3.5</code>)</td><td>~2 GB</td></tr>
+      <tr><td>One medium model (<code>qwen2.5</code>, <code>llama3.1</code>)</td><td>~4&ndash;5 GB</td></tr>
+      <tr><td>Several models</td><td>10&ndash;20 GB</td></tr>
+      <tr><td>All your text drafts</td><td>Usually under 100 MB</td></tr>
+    </table>
+
+    <p>A 32 GB or 64 GB USB flash drive is more than enough for several models and all your writing. You can buy one at any office or electronics store.</p>
+
+    <h2>A sample monthly backup routine</h2>
+
+    <p>If you want a concrete schedule to follow, here is one that takes about fifteen minutes:</p>
+
+    <ul>
+      <li><strong>Week 1:</strong> Copy your <code>AI-Drafts</code> folder to your USB drive. Open one file to confirm it reads correctly.</li>
+      <li><strong>Week 2:</strong> Copy your <code>AI-Drafts</code> folder again to a differently named folder (for example, add the date to the folder name) so you keep an older copy too.</li>
+      <li><strong>Week 3:</strong> Copy your <code>AI-Drafts</code> folder again, and copy your Ollama <code>models</code> folder if you downloaded new models since last month.</li>
+      <li><strong>Week 4:</strong> Restore drill &mdash; open a draft from your USB drive and run <code>ollama list</code> to confirm your models are still where you expect.</li>
+    </ul>
+
+    <p>Repeat every month. The whole routine protects years of writing and all your models on one small USB drive. You do not need anything more complicated than this.</p>
+
+    <h2>Automating backups on a schedule</h2>
+
+    <p>Copying by hand works, but it is easy to forget. You can set your computer to run the backup automatically once a week.</p>
+
+    <h3>On Windows (Task Scheduler)</h3>
+
+    <ol>
+      <li>Open the Start menu, type <strong>Task Scheduler</strong>, and open it.</li>
+      <li>Click <strong>Create Basic Task</strong> on the right side.</li>
+      <li>Name it "Local AI Backup" and click Next.</li>
+      <li>Choose <strong>Weekly</strong>, pick a day and time, and click Next.</li>
+      <li>Choose <strong>Start a program</strong>, click Next.</li>
+      <li>For "Program/script," enter <code>powershell.exe</code>.</li>
+      <li>For "Add arguments," enter:</li>
+    </ol>
+
+    <pre><code>-File "$HOME\Documents\backup-ai.ps1"</code></pre>
+
+    <ol start="8">
+      <li>Click Next, then Finish.</li>
+    </ol>
+
+    <p>Your computer will now run the PowerShell backup script once a week at the time you chose.</p>
+
+    <h3>On Mac</h3>
+
+    <p>Macs use a system called <code>launchd</code> for scheduled tasks. The simplest beginner approach is to set a repeating Calendar reminder to run <code>bash ~/Documents/backup-ai.sh</code> once a week. Advanced users can create a LaunchAgent file in <code>~/Library/LaunchAgents/</code>; Apple's documentation covers that under "Creating Launch Daemons and Agents."</p>
+
+    <h3>On Linux (cron)</h3>
+
+    <p>Open the terminal and type:</p>
+
+    <pre><code>crontab -e</code></pre>
+
+    <p>Add this line at the end of the file:</p>
+
+    <pre><code>0 9 * * 0 bash $HOME/Documents/backup-ai.sh</code></pre>
+
+    <p>This runs the backup every Sunday at 9:00 AM. Save and exit. Your system will run it automatically.</p>
+
+    <h2>Backup rotation: keeping older copies</h2>
+
+    <p>If you overwrite the same backup folder every week, you only ever have the most recent copy. If you accidentally delete a draft and do not notice for two weeks, the older version is gone.</p>
+
+    <p>Simple rotation: keep weekly backups named by date:</p>
+
+    <pre><code>cp -r ~/Documents/AI-Drafts ~/Documents/AI-Drafts-backup-$(date +%Y-%m-%d)</code></pre>
+
+    <p>This creates folders like <code>AI-Drafts-backup-2026-01-18</code>. Old folders take almost no space because text files are tiny. Every few months, delete the oldest ones you no longer need.</p>
+
+    <h2>Where to store your backup drive</h2>
+
+    <p>Keep your USB drive or external hard drive in a safe, dry place &mdash; a desk drawer or a firebox works. If you keep it plugged in all the time, it is protected against accidental deletion but not against fire, theft, or a computer failure that damages the desk. For the safest setup, unplug the drive after each backup and store it somewhere separate from your computer.</p>
+
+    <h2>What if the backup drive fails?</h2>
+
+    <p>No storage lasts forever. The best protection is having copies in more than one place:</p>
+
+    <ol>
+      <li>The originals on your computer.</li>
+      <li>A copy on a USB drive.</li>
+      <li>Optionally, a copy on a second computer you own, or on a different USB drive kept elsewhere (a relative's house, a safe deposit box).</li>
+    </ol>
+
+    <p>You do not need all three. Even one USB backup puts you ahead of most people.</p>
+
+    <h2>A quick restore drill (test your backup)</h2>
+
+    <p>Do this once so you know your backup actually works:</p>
+
+    <ol>
+      <li>On your computer, make a temporary empty folder on your desktop named <code>restore-test</code>.</li>
+      <li>Copy one draft file from your backup drive into <code>restore-test</code>.</li>
+      <li>Open that file in your text editor. Can you read it? If yes, the backup is readable.</li>
+      <li>For models, copy your backed-up <code>models</code> folder to a temporary location and verify <code>ollama list</code> shows your models after restoring (see the "Restoring models from a folder backup" section earlier in this guide).</li>
+      <li>Delete the <code>restore-test</code> folder when you are done.</li>
+    </ol>
+
+    <p>A backup you have tested is a backup you can trust.</p>
+
+    <h2>Your offline backup checklist</h2>
+
+    <p>Print this or copy it into a notes app.</p>
+
+    <ul>
+      <li>&#10003; I know where my Ollama models folder is.</li>
+      <li>&#10003; I copied the <code>models</code> folder to a USB drive or external drive.</li>
+      <li>&#10003; I ran <code>ollama list</code> and know which models I have.</li>
+      <li>&#10003; I exported at least one model with <code>ollama save</code> and imported it with <code>ollama load</code>.</li>
+      <li>&#10003; I copied my <code>AI-Drafts</code> folder to a backup location.</li>
+      <li>&#10003; I opened a backup draft file to confirm it is readable.</li>
+      <li>&#10003; I set a weekly reminder or scheduled task to back up again.</li>
+      <li>&#10003; I have a plan for moving to a new computer (install Ollama, copy models, copy drafts).</li>
+      <li>&#10003; I did a quick restore drill and confirmed my backup files open.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+
+    <p><strong>Do I need to back up every day?</strong><br>
+    No. Back up your drafts once a week, or after any writing session that matters to you. Models only need backing up when you download a new one you want to keep.</p>
+
+    <p><strong>Does the backup include my chat conversations?</strong><br>
+    Ollama does not keep a permanent log of your chats by default. What you should back up are the draft files you save to your text editor &mdash; those are your writing.</p>
+
+    <p><strong>Can I back up to the cloud instead of a USB drive?</strong><br>
+    You can, but it means your files leave your computer and live on a company's servers. For a privacy-first setup, a USB drive kept in your desk is the simplest choice.</p>
+
+    <p><strong>What if I get a new computer?</strong><br>
+    Install Ollama, copy your backed-up <code>models</code> folder into <code>~/.ollama/</code>, copy your <code>AI-Drafts</code> folder, and run <code>ollama list</code> to confirm everything arrived.</p>
+
+    <h2>What this means</h2>
+
+    <p>You now have a complete, private, offline AI setup:</p>
+
+    <ol>
+      <li>Ollama installed and running on your computer (<a href="ollama-setup.html">Setup</a>)</li>
+      <li>Models chosen for your tasks and your computer's memory (<a href="model-selection.html">Model Selection</a>)</li>
+      <li>Private writing and drafting without accounts (<a href="private-drafting.html">Private Drafting</a>)</li>
+      <li>Backups so nothing is lost (<strong>Backups</strong>)</li>
+    </ol>
+
+    <p>Everything stays on your computer and on the drives you control. No accounts, no subscriptions, no cloud required.</p>
+
+    <p>If you ever feel stuck, come back to these guides. They are written to be read slowly, one step at a time.</p>
+
+    <hr>
+
+    <p class="small-note"><strong>About Asdale Dynamics, LLC</strong><br>
+    This guide is published by Asdale Dynamics, LLC (Indiana, formed October 2026), founded by Dylan Asdale, a registered nurse turned AI author. Dylan writes <em>The Massive AI Manual</em> and runs dylanasdale.github.io, explaining AI "like a friend would": plain English, step by step, never condescending. This guide is educational material about running software locally. It is not medical, legal, or financial advice.</p>
+
+  </article>
+</div>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Asdale Dynamics, LLC</p>
+  <p>Part of <em>The Massive AI Manual</em> series &middot; dylanasdale.github.io</p>
+</footer>
+
+</body>
+</html>

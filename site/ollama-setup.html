@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Ollama setup &mdash; Running AI Fully Offline | Asdale Dynamics, LLC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>1. Setting Up Ollama</h1>
+  <p>Your private, offline AI &mdash; install Ollama and run your first model</p>
+  <p><a href="index.html">&larr; Back to the manual</a> &middot; <a href="#">Asdale Dynamics, LLC</a> &middot; Indiana, formed October 2026</p>
+</header>
+
+<nav class="nav">
+  <a href="index.html">Home</a>
+  <a href="ollama-setup.html">1. Ollama setup</a>
+  <a href="model-selection.html">2. Model selection</a>
+  <a href="private-drafting.html">3. Private drafting</a>
+  <a href="backups.html">4. Backups</a>
+</nav>
+
+<div class="container">
+  <article>
+
+    <h1>Setting Up Ollama: Your Private, Offline AI</h1>
+
+    <p><strong>Written for beginners by Asdale Dynamics, LLC</strong><br>
+    Part of <em>The Massive AI Manual</em> series &mdash; AI explained like a friend would: plain English, step by step, never condescending.</p>
+
+    <h2>What this guide is for</h2>
+
+    <p>You want to use AI without sending your writing, your client notes, your drafts, or your personal information to a public chatbot on the internet. You do not want to make an account. You do not want a credit card requirement. You want the AI to run on your own computer, and you want it to keep working even if your internet goes down.</p>
+
+    <p>This guide shows you how to install Ollama, run your first local AI model, and keep everything private and offline. It assumes you have never used a terminal before. If you can copy and paste, you can do this.</p>
+
+    <p>Ollama is a free, open-source program that downloads and runs AI models directly on your computer. When Ollama is running, your prompts and the model's answers never leave your machine unless you explicitly choose to share them. No account. No cloud. No subscriptions.</p>
+
+    <h2>What you need before you start</h2>
+
+    <h3>A computer</h3>
+
+    <p>Ollama runs on:</p>
+
+    <ul>
+      <li>Windows 10 or 11</li>
+      <li>macOS 11 or newer (Apple Silicon or Intel)</li>
+      <li>Most Linux distributions</li>
+    </ul>
+
+    <p>Almost any computer bought in the last five to seven years can run at least one small AI model locally. You do not need a gaming PC or an expensive graphics card to get started. A small model runs fine on a regular laptop.</p>
+
+    <h3>Internet access (just for the first download)</h3>
+
+    <p>You need internet once, to download Ollama and your first model. After that, everything works fully offline. You can turn off Wi-Fi, unplug the ethernet cable, and the AI will still answer your prompts.</p>
+
+    <h3>About ten gigabytes of free disk space</h3>
+
+    <p>A small model takes about two to five gigabytes. Larger models take more. Make sure you have at least ten gigabytes free so you have room to try a couple of different models.</p>
+
+    <h2>Step 1: Download and install Ollama</h2>
+
+    <h3>On Windows</h3>
+
+    <ol>
+      <li>Open your web browser and go to <a href="https://ollama.com">ollama.com</a>.</li>
+      <li>Click the big <strong>Download</strong> button.</li>
+      <li>Choose <strong>Windows</strong>.</li>
+      <li>The installer file downloads. Open it (usually named something like <code>OllamaSetup.exe</code>).</li>
+      <li>Follow the prompts. Accept the license agreement. Choose the default installation folder.</li>
+      <li>Click <strong>Install</strong>, then click <strong>Finish</strong> when it is done.</li>
+    </ol>
+
+    <p>Ollama installs as a background service. That means it starts automatically when you turn on your computer and keeps running quietly in the background. You do not need to open it manually.</p>
+
+    <p>To confirm it installed, open the Command Prompt or PowerShell. Press the Windows key, type <code>cmd</code>, and press Enter. In the black window that opens, type:</p>
+
+    <pre><code>ollama --version</code></pre>
+
+    <p>Then press Enter.</p>
+
+    <p>You should see something like:</p>
+
+    <pre><code>ollama version is 0.6.x</code></pre>
+
+    <p>The exact number may be newer. If you see a version number, Ollama is installed. If you see <code>"ollama" is not recognized</code>, restart your computer and try again. If it still does not work, reinstall from ollama.com.</p>
+
+    <h3>On Mac</h3>
+
+    <ol>
+      <li>Open your web browser and go to <a href="https://ollama.com">ollama.com</a>.</li>
+      <li>Click <strong>Download</strong>.</li>
+      <li>Choose <strong>macOS</strong>.</li>
+      <li>The file downloads (usually named <code>Ollama-darwin.zip</code>). Open it.</li>
+      <li>Drag the Ollama app into your <strong>Applications</strong> folder.</li>
+      <li>Open Ollama from your Applications folder or Spotlight.</li>
+    </ol>
+
+    <p>The first time you open Ollama, macOS may warn you that it is an app you downloaded from the internet. That is normal. Click <strong>Open</strong>. Ollama adds an icon to your menu bar (near the clock at the top right of your screen). Click that icon to see whether Ollama is running.</p>
+
+    <p>Open the Terminal. Press Command + Space, type <code>Terminal</code>, and press Enter. Type:</p>
+
+    <pre><code>ollama --version</code></pre>
+
+    <p>Then press Enter. You should see a version number like <code>ollama version is 0.6.x</code>.</p>
+
+    <h3>On Linux</h3>
+
+    <ol>
+      <li>Open your terminal.</li>
+      <li>Run the official install script:</li>
+    </ol>
+
+    <pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+
+    <p>This downloads and runs Ollama's installer. You may be asked for your computer password. Type it and press Enter. Note that when you type a password in the terminal, nothing appears on the screen &mdash; no stars, no dots. That is normal. Just type it and press Enter.</p>
+
+    <p>When the installer finishes, check the version:</p>
+
+    <pre><code>ollama --version</code></pre>
+
+    <p>You should see a version number.</p>
+
+    <p>If the <code>curl</code> command is not found, install it first. On Ubuntu or Debian:</p>
+
+    <pre><code>sudo apt update &amp;&amp; sudo apt install curl -y</code></pre>
+
+    <p>Then run the Ollama install script again.</p>
+
+    <h3>What "running as a service" means</h3>
+
+    <p>On Windows and Mac, Ollama runs as a background service after installation. You do not need to keep an Ollama window open to use it. It starts when your computer starts. On Linux, the install script usually sets up Ollama as a system service too. You can check whether it is running with:</p>
+
+    <pre><code>ollama serve</code></pre>
+
+    <p>If Ollama is already running, this command says the port is already in use. That is fine &mdash; it means Ollama is up. If nothing happens and the command seems to hang, Ollama is running and serving on port 11434. Press Ctrl + C to stop the manual serve command without stopping Ollama itself.</p>
+
+    <h2>Step 2: Run your first model</h2>
+
+    <p>Open your terminal (Command Prompt, PowerShell, Terminal, or your Linux terminal). Type:</p>
+
+    <pre><code>ollama run llama3.2</code></pre>
+
+    <p>Then press Enter.</p>
+
+    <h3>What happens next</h3>
+
+    <ol>
+      <li>Ollama checks whether you already have the <code>llama3.2</code> model. You do not, so it says it is downloading.</li>
+      <li>A progress bar appears. The <code>llama3.2</code> model is about two gigabytes. On a typical home connection, this takes a few minutes.</li>
+      <li>When the download finishes, Ollama prints a prompt like this:</li>
+    </ol>
+
+    <pre><code>&gt;&gt;&gt; Send a message (/? for help)</code></pre>
+
+    <h3>Your first conversation</h3>
+
+    <p>Type something simple, like:</p>
+
+    <pre><code>Hello! Can you tell me a short joke?</code></pre>
+
+    <p>Press Enter. The model answers right there in your terminal. Everything you type and everything it answers stays on your computer. Nothing went to a public chatbot.</p>
+
+    <p>Try another one:</p>
+
+    <pre><code>Write a three-sentence bedtime story about a sleepy otter.</code></pre>
+
+    <p>Press Enter. Read the answer. Notice that it came back quickly and that your internet could have been unplugged the whole time after the download finished.</p>
+
+    <p>To end the session and return to the normal command prompt, type:</p>
+
+    <pre><code>/bye</code></pre>
+
+    <p>Then press Enter. Or press Ctrl + D.</p>
+
+    <h2>Step 3: Try a few more models (optional)</h2>
+
+    <p>Ollama lets you swap models easily. Each model has a name and a size. Try a smaller, faster one:</p>
+
+    <pre><code>ollama run phi3.5</code></pre>
+
+    <p><code>phi3.5</code> is about two gigabytes and answers quickly on modest hardware. When you are done, type <code>/bye</code>.</p>
+
+    <p>To see which models you have downloaded:</p>
+
+    <pre><code>ollama list</code></pre>
+
+    <p>You will see a table with the model name, size, and when you last used it.</p>
+
+    <p>To remove a model you no longer want (to free up disk space):</p>
+
+    <pre><code>ollama rm llama3.2</code></pre>
+
+    <p>Replace <code>llama3.2</code> with whatever model name you want to delete. The model is removed from your computer. Nothing is sent anywhere.</p>
+
+    <h2>Step 4: Confirm everything is offline</h2>
+
+    <p>Here is a simple test so you can see for yourself that your data stays local.</p>
+
+    <ol>
+      <li>With Ollama running, turn off your Wi-Fi or unplug your internet.</li>
+      <li>Open your terminal and run:</li>
+    </ol>
+
+    <pre><code>ollama run phi3.5</code></pre>
+
+    <ol start="3">
+      <li>Ask it a question:</li>
+    </ol>
+
+    <pre><code>What is the capital of Japan?</code></pre>
+
+    <ol start="4">
+      <li>It answers instantly, with no internet.</li>
+      <li>Type <code>/bye</code> to exit.</li>
+    </ol>
+
+    <p>Because the model file lives on your hard drive, Ollama does not need the internet to think. Your prompts never travel over the network. This is the core idea of private, local AI.</p>
+
+    <h2>Understanding models, sizes, and your computer's memory</h2>
+
+    <p>Before you download more models, it helps to know a few basics.</p>
+
+    <h3>Models are files</h3>
+
+    <p>An AI model in Ollama is just a file (or a set of files) stored on your computer. When you run <code>ollama run &lt;name&gt;</code>, Ollama loads that file into your computer's memory and uses it to generate text.</p>
+
+    <h3>Size and RAM</h3>
+
+    <p>Bigger models are smarter but need more memory (RAM) and disk space. Here is a rough beginner's guide:</p>
+
+    <table>
+      <tr><th>Model size</th><th>Disk space</th><th>RAM needed</th><th>Best for</th></tr>
+      <tr><td>Small (1&ndash;3 billion parameters)</td><td>2&ndash;4 GB</td><td>4&ndash;8 GB</td><td>Quick answers, emails, simple drafting, older laptops</td></tr>
+      <tr><td>Medium (7&ndash;8 billion parameters)</td><td>4&ndash;5 GB</td><td>8&ndash;16 GB</td><td>Most writing tasks, good all-rounder</td></tr>
+      <tr><td>Large (13&ndash;70 billion parameters)</td><td>8&ndash;40 GB</td><td>16&ndash;64 GB+</td><td>Complex reasoning, coding, long documents</td></tr>
+    </table>
+
+    <p>"Parameters" are just the number of internal settings the model learned during training. More parameters usually means smarter answers, but also more memory and slower responses.</p>
+
+    <h3>Start small</h3>
+
+    <p>For your first week, stick to small models like <code>llama3.2</code> (2 GB) or <code>phi3.5</code> (2 GB). They are friendly to older or modest computers and they download quickly. You can always try a bigger model later.</p>
+
+    <h3>Your computer's RAM</h3>
+
+    <p>If you are not sure how much RAM your computer has:</p>
+
+    <ul>
+      <li><strong>Windows:</strong> Press Ctrl + Shift + Esc to open Task Manager. Click <strong>Performance</strong>, then <strong>Memory</strong>. It shows how many gigabytes you have and how much is in use.</li>
+      <li><strong>Mac:</strong> Click the Apple menu, choose <strong>About This Mac</strong>, then look for <strong>Memory</strong>.</li>
+      <li><strong>Linux:</strong> In the terminal, type <code>free -h</code>. The <code>Mem:</code> line shows your total memory.</li>
+    </ul>
+
+    <p>If Ollama feels slow, close other programs (web browsers with many tabs, especially) to free up memory, or switch to a smaller model.</p>
+
+    <h2>Where Ollama stores models</h2>
+
+    <p>Ollama keeps downloaded models in a folder on your computer. You do not need to touch this folder, but it is useful to know where it is in case you want to back it up (see the <a href="backups.html">backups guide</a>).</p>
+
+    <ul>
+      <li><strong>Windows:</strong> <code>C:\Users\&lt;YourName&gt;\.ollama\models</code></li>
+      <li><strong>Mac:</strong> <code>~/.ollama/models</code></li>
+      <li><strong>Linux:</strong> <code>/usr/share/ollama/.ollama/models</code> or <code>~/.ollama/models</code> depending on how you installed</li>
+    </ul>
+
+    <p>Do not delete files inside this folder manually. Use <code>ollama rm &lt;modelname&gt;</code> to remove models safely.</p>
+
+    <h2>Keeping Ollama updated</h2>
+
+    <p>New versions of Ollama come out occasionally with fixes and improvements.</p>
+
+    <ul>
+      <li><strong>Windows and Mac:</strong> Go to ollama.com and download the installer again. Run it. It updates Ollama while keeping your models.</li>
+      <li><strong>Linux:</strong> Run the install script again:</li>
+    </ul>
+
+    <pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+
+    <p>Your downloaded models stay in place. You do not lose anything.</p>
+
+    <h2>Common beginner problems and fixes</h2>
+
+    <h3>"Command not found: ollama"</h3>
+
+    <p>This means the terminal cannot find the Ollama program.</p>
+
+    <ul>
+      <li><strong>Windows:</strong> Restart your computer. The installer adds Ollama to your system path, but the change sometimes takes effect only after a restart.</li>
+      <li><strong>Mac:</strong> Make sure you dragged Ollama into your Applications folder and opened it at least once. Then restart your terminal.</li>
+      <li><strong>Linux:</strong> The install script usually handles this. If not, log out and log back in, or restart.</li>
+    </ul>
+
+    <h3>Downloads are very slow</h3>
+
+    <p>Model files are large (two to five gigabytes for small models). Your download speed depends on your internet connection. If a download seems stuck, wait a few minutes. If it fails, run the same <code>ollama run &lt;name&gt;</code> command again &mdash; Ollama resumes downloads where they left off.</p>
+
+    <h3>Ollama is slow to answer</h3>
+
+    <p>Close browser tabs and other programs to free up RAM. Switch to a smaller model like <code>phi3.5</code>. On older computers, the first answer after starting a model can take ten to thirty seconds while the model loads into memory. Later answers are faster.</p>
+
+    <h3>macOS says Ollama cannot be opened</h3>
+
+    <p>Right-click (or Control-click) the Ollama app in your Applications folder, choose <strong>Open</strong>, and click <strong>Open</strong> in the dialog that appears. This tells macOS you trust the app.</p>
+
+    <h2>Your offline AI checklist</h2>
+
+    <p>Print this page or copy it into a notes app. Check each box when you finish it.</p>
+
+    <ul>
+      <li>&#10003; I downloaded and installed Ollama from ollama.com.</li>
+      <li>&#10003; <code>ollama --version</code> shows a version number in my terminal.</li>
+      <li>&#10003; I ran <code>ollama run llama3.2</code> and had a short conversation.</li>
+      <li>&#10003; I typed <code>/bye</code> to exit the conversation.</li>
+      <li>&#10003; I ran <code>ollama list</code> and saw my downloaded model.</li>
+      <li>&#10003; I tested that Ollama answers while my Wi-Fi is turned off.</li>
+      <li>&#10003; I know how much RAM my computer has.</li>
+      <li>&#10003; I know where to find the backups guide to save my models.</li>
+    </ul>
+
+    <h2>What comes next</h2>
+
+    <p>You now have a private AI running on your own computer. The next guide, <strong>Choosing Your First Models</strong> (<a href="model-selection.html">read it here</a>), helps you pick models for different tasks like writing, summarizing, and coding. After that, <strong>Private Drafting</strong> shows you how to use Ollama for real writing projects without ever creating an account. Finally, <strong>Backing Up Your Local AI</strong> shows you how to keep copies of your models so you never lose them.</p>
+
+    <p>Take your time. There is no rush, no account to manage, and no one watching what you type. Your AI stays on your computer, where it belongs.</p>
+
+    <hr>
+
+    <p class="small-note"><strong>About Asdale Dynamics, LLC</strong><br>
+    This guide is published by Asdale Dynamics, LLC (Indiana, formed October 2026), founded by Dylan Asdale, a registered nurse turned AI author. Dylan writes <em>The Massive AI Manual</em> and runs dylanasdale.github.io, explaining AI "like a friend would": plain English, step by step, never condescending. This guide is educational material about running software locally. It is not medical advice.</p>
+
+  </article>
+</div>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Asdale Dynamics, LLC</p>
+  <p>Part of <em>The Massive AI Manual</em> series &middot; dylanasdale.github.io</p>
+</footer>
+
+</body>
+</html>

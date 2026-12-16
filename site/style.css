@@ -1,0 +1,216 @@
+/* Asdale Dynamics, LLC — Offline AI Setup Guide site styles */
+
+/* Base */
+html {
+  line-height: 1.6;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #222;
+  background: #fff;
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: #0b5ed7;
+  text-decoration: underline;
+}
+a:hover {
+  color: #084a9e;
+}
+
+/* Header */
+.site-header {
+  background: #0b5ed7;
+  color: #fff;
+  padding: 28px 20px;
+  text-align: center;
+}
+.site-header h1 {
+  margin: 0 0 8px 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+.site-header p {
+  margin: 0;
+  font-size: 15px;
+  opacity: 0.95;
+}
+.site-header a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+}
+.site-header a:hover {
+  opacity: 1;
+  border-bottom-color: #fff;
+}
+
+/* Navigation */
+.nav {
+  background: #f4f6f8;
+  border-bottom: 1px solid #d7dee5;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+.nav a {
+  margin-right: 18px;
+  color: #0b5ed7;
+  text-decoration: none;
+}
+.nav a:hover {
+  text-decoration: underline;
+}
+
+/* Main content */
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 20px 60px 20px;
+}
+article h1 {
+  font-size: 27px;
+  margin-top: 0;
+  border-bottom: 2px solid #0b5ed7;
+  padding-bottom: 10px;
+}
+article h2 {
+  font-size: 20px;
+  margin-top: 36px;
+  margin-bottom: 10px;
+  color: #0b5ed7;
+}
+article h3 {
+  font-size: 17px;
+  margin-top: 28px;
+  margin-bottom: 8px;
+}
+article p {
+  margin: 0 0 14px 0;
+}
+article ul, article ol {
+  margin: 8px 0 16px 0;
+  padding-left: 24px;
+}
+article li {
+  margin-bottom: 6px;
+}
+article table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 14px 0;
+  font-size: 14px;
+}
+article th, article td {
+  border: 1px solid #c4ccd4;
+  padding: 7px 10px;
+  text-align: left;
+}
+article th {
+  background: #eef2f5;
+}
+article pre {
+  background: #f4f6f8;
+  border: 1px solid #d7dee5;
+  border-radius: 6px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+article code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+}
+article pre code {
+  padding: 0;
+  font-size: 13.5px;
+  display: block;
+  white-space: pre;
+  word-wrap: normal;
+}
+article blockquote {
+  border-left: 4px solid #0b5ed7;
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: #eef6fd;
+  color: #333;
+}
+article hr {
+  border: none;
+  border-top: 1px solid #d7dee5;
+  margin: 30px 0;
+}
+
+/* Checklists */
+article ul.task-list, article ol.task-list {
+  list-style: none;
+  padding-left: 0;
+}
+article ul.task-list li, article ol.task-list li {
+  list-style: none;
+  padding-left: 26px;
+  margin-bottom: 8px;
+  text-indent: -26px;
+}
+
+/* Cards on index */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0;
+}
+.card {
+  flex: 1 1 220px;
+  border: 1px solid #d7dee5;
+  border-radius: 8px;
+  padding: 18px;
+  background: #fbfcfd;
+}
+.card h3 {
+  margin-top: 0;
+  font-size: 16px;
+  color: #0b5ed7;
+}
+.card p {
+  font-size: 13.5px;
+  margin-bottom: 12px;
+}
+.card .btn {
+  display: inline-block;
+  background: #0b5ed7;
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 13.5px;
+}
+.card .btn:hover {
+  background: #084a9e;
+}
+
+/* Footer */
+.site-footer {
+  background: #f4f6f8;
+  border-top: 1px solid #d7dee5;
+  padding: 24px 20px;
+  font-size: 13px;
+  color: #555;
+  text-align: center;
+}
+.site-footer p {
+  margin: 4px 0;
+}
+.small-note {
+  font-size: 12.5px;
+  color: #666;
+  margin-top: 6px;
+}
+
+/* Print */
+@media print {
+  .site-header, .nav, .site-footer, .card .btn { display: none !important; }
+  article { background: #fff !important; }
+  body { font-size: 12pt; }
+  article h2 { page-break-before: always; }
+}

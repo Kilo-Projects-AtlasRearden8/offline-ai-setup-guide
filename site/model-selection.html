@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Model selection &mdash; Running AI Fully Offline | Asdale Dynamics, LLC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>2. Choosing Your First Models</h1>
+  <p>Which local AI model to download, and how to match it to your computer</p>
+  <p><a href="index.html">&larr; Back to the manual</a> &middot; <a href="#">Asdale Dynamics, LLC</a> &middot; Indiana, formed October 2026</p>
+</header>
+
+<nav class="nav">
+  <a href="index.html">Home</a>
+  <a href="ollama-setup.html">1. Ollama setup</a>
+  <a href="model-selection.html">2. Model selection</a>
+  <a href="private-drafting.html">3. Private drafting</a>
+  <a href="backups.html">4. Backups</a>
+</nav>
+
+<div class="container">
+  <article>
+
+    <h1>Choosing Your First Local AI Models</h1>
+
+    <p><strong>Written for beginners by Asdale Dynamics, LLC</strong><br>
+    Part of <em>The Massive AI Manual</em> series &mdash; AI explained like a friend would: plain English, step by step, never condescending.</p>
+
+    <h2>What this guide is for</h2>
+
+    <p>You have Ollama installed. You have run one model. Now you want to know which models to download for different jobs: writing emails, summarizing long documents, drafting stories, maybe even help with code. You do not want to guess. You want a plain-English map of what models exist, how big they are, what they are good at, and how to pick one that your computer can actually run.</p>
+
+    <p>This guide walks you through model selection from zero. It covers model names and sizes, what "parameters" and "quantization" mean in plain language, how much memory different models need, and a short starter list you can copy and paste. By the end, you will know exactly which models to try first.</p>
+
+    <h2>What a model actually is</h2>
+
+    <p>Think of an AI model as a recipe book that the computer uses to write text. During training, the model read enormous amounts of writing &mdash; books, articles, code, conversations &mdash; and learned patterns. The result is a file (or a set of files) stored on your hard drive. When you ask the model a question, it uses those patterns to guess what words should come next, one word at a time.</p>
+
+    <p>In Ollama, each model has a name, like <code>llama3.2</code>, <code>phi3.5</code>, or <code>qwen2.5</code>. When you run:</p>
+
+    <pre><code>ollama run llama3.2</code></pre>
+
+    <p>Ollama looks for a file named <code>llama3.2</code> on your computer. If it is not there, Ollama downloads it from its library. Once it is downloaded, the file stays on your machine. You can use it forever, offline, without ever downloading it again.</p>
+
+    <h2>The two numbers that matter: size and parameters</h2>
+
+    <p>When you browse models, you will see two kinds of numbers:</p>
+
+    <ol>
+      <li><strong>Parameter count</strong> &mdash; for example, 3B, 7B, 8B, 13B, 70B. The "B" stands for billion. Parameters are internal settings the model learned during training. Roughly speaking, more parameters mean the model caught more subtle patterns, which usually means smarter answers. More parameters also mean a bigger file, more memory, and slower responses.</li>
+      <li><strong>File size</strong> &mdash; for example, 2 GB, 4.7 GB, 7.8 GB. This is how much disk space the model takes. It is closely related to the parameter count, but not exactly the same, because of compression (quantization, explained below).</li>
+    </ol>
+
+    <p>A helpful beginner rule of thumb:</p>
+
+    <table>
+      <tr><th>Parameter count</th><th>Typical file size</th><th>RAM you want</th><th>What it feels like</th></tr>
+      <tr><td>1B &ndash; 3B</td><td>1&ndash;2 GB</td><td>4 GB or more</td><td>Fast, simple, good for quick drafts and short replies</td></tr>
+      <tr><td>7B &ndash; 8B</td><td>4&ndash;5 GB</td><td>8 GB or more</td><td>Solid all-rounder for emails, summaries, stories</td></tr>
+      <tr><td>13B &ndash; 14B</td><td>8&ndash;9 GB</td><td>16 GB or more</td><td>Noticeably better at reasoning and longer documents</td></tr>
+      <tr><td>32B &ndash; 70B+</td><td>20&ndash;80 GB</td><td>32&ndash;128 GB+</td><td>Strong, but slow on most home computers</td></tr>
+    </table>
+
+    <p>You do not need the biggest model to get good results. A 3-billion-parameter model can write a polite email or summarize a meeting notes page perfectly well. Bigger models shine at harder tasks, like spotting contradictions in a long contract or writing code.</p>
+
+    <h2>Quantization: smaller files, almost the same brain</h2>
+
+    <p>You will see model names with tags at the end, like:</p>
+
+    <pre><code>qwen2.5:7b-instruct-q4_K_M
+llama3.2:3b-instruct-q8_0
+phi3.5:3.8b-mini-instruct-q4_0</code></pre>
+
+    <p>That tail end &mdash; <code>q4_K_M</code>, <code>q8_0</code>, <code>q4_0</code> &mdash; is the <strong>quantization level</strong>. It describes how the model's internal numbers are squeezed to make the file smaller.</p>
+
+    <p>Here is the plain-English version:</p>
+
+    <ul>
+      <li><strong>q8_0</strong> or <strong>q8</strong>: High precision. Bigger file. The model's answers are closest to the original, full-size version. Good if you have plenty of disk space and RAM.</li>
+      <li><strong>q4_K_M</strong>, <strong>q4_0</strong>, or <strong>q4</strong>: Medium precision. Much smaller file. For everyday writing and chatting, the difference is hard to notice. This is the sweet spot for beginners.</li>
+      <li><strong>q3_K_S</strong>, <strong>q2_K</strong>: Very small file. The model loses some sharpness. It can get wordy or make silly mistakes. Only use these if you are desperate for space.</li>
+    </ul>
+
+    <p>Ollama picks a sensible quantization by default when you run <code>ollama run &lt;name&gt;</code>. You usually do not need to think about it. If you want to be explicit, you can download a specific version:</p>
+
+    <pre><code>ollama pull llama3.2:3b-instruct-q4_K_M</code></pre>
+
+    <p>Then run it:</p>
+
+    <pre><code>ollama run llama3.2:3b-instruct-q4_K_M</code></pre>
+
+    <p>For your first models, accept Ollama's default. It is already chosen to balance quality and size.</p>
+
+    <h2>Instruct models vs. base models</h2>
+
+    <p>You will see two flavors of many models:</p>
+
+    <ul>
+      <li><strong>Instruct</strong> (or <strong>chat</strong>) models &mdash; trained to follow instructions and answer questions. These are what you want for almost everything: drafting emails, answering questions, summarizing text.</li>
+      <li><strong>Base</strong> models &mdash; trained to predict text but not specifically to chat. They can ramble or continue your text instead of answering it. Beginners should avoid base models unless a guide specifically asks for one.</li>
+    </ul>
+
+    <p>When you see <code>llama3.2:3b-instruct</code>, the <code>instruct</code> part means it is ready to answer your questions. Use instruct models.</p>
+
+    <h2>The context window: how much the model can remember</h2>
+
+    <p>Each model has a <strong>context window</strong> &mdash; how much text it can keep in mind at once, including your question and its answer. It is measured in tokens (roughly pieces of words; 1,000 tokens is about 750 words).</p>
+
+    <ul>
+      <li>Small older models: 2,000&ndash;4,000 tokens (about 1,500&ndash;3,000 words)</li>
+      <li>Many current models: 8,000&ndash;130,000 tokens (about 6,000&ndash;100,000 words)</li>
+    </ul>
+
+    <p>For beginner tasks &mdash; emails, short articles, letters &mdash; even a 4,000-token window is plenty. If you want to summarize a long document, paste it in chunks or use a model with a larger context window. You do not need to memorize this number; just know that very long documents may need to be split into pieces.</p>
+
+    <h2>How much RAM does your computer have?</h2>
+
+    <p>Before downloading, check your computer's memory. Ollama loads models into RAM. If you try to run a model bigger than your available memory, your computer will slow to a crawl or Ollama will refuse to start it.</p>
+
+    <p><strong>Windows:</strong> Press Ctrl + Shift + Esc to open Task Manager. Click <strong>Performance</strong>, then <strong>Memory</strong>. Look at the top-right number &mdash; that is your total RAM, like 8.0 GB or 16.0 GB. Also note how much is "In use" right now.</p>
+
+    <p><strong>Mac:</strong> Click the Apple menu in the top-left corner, choose <strong>About This Mac</strong> (or <strong>System Settings &gt; General &gt; About</strong>), and find <strong>Memory</strong>. It says something like 8 GB or 16 GB unified memory.</p>
+
+    <p><strong>Linux:</strong> Open the terminal and type:</p>
+
+    <pre><code>free -h</code></pre>
+
+    <p>Look at the <code>Mem:</code> line. The <code>total</code> column is your RAM.</p>
+
+    <h3>Matching models to your RAM</h3>
+
+    <p>These are conservative beginner targets. Leave room for your operating system and other programs:</p>
+
+    <table>
+      <tr><th>Your RAM</th><th>Safe models to start</th><th>Stretch goal</th></tr>
+      <tr><td>4 GB</td><td>1B&ndash;3B models</td><td>none &mdash; upgrade RAM for bigger models</td></tr>
+      <tr><td>8 GB</td><td>3B&ndash;8B models</td><td>13B if you close other programs</td></tr>
+      <tr><td>16 GB</td><td>8B&ndash;13B models</td><td>32B with care</td></tr>
+      <tr><td>32 GB+</td><td>13B&ndash;70B models</td><td>anything in Ollama's library</td></tr>
+    </table>
+
+    <p>If you are unsure, start with a 3-billion model like <code>llama3.2</code> or <code>phi3.5</code>. They run on almost anything.</p>
+
+    <h2>The Ollama model library</h2>
+
+    <p>Ollama hosts a free library of models at <a href="https://ollama.com/library">ollama.com/library</a>. You can browse it in your web browser. Each model page shows:</p>
+
+    <ul>
+      <li>The model name (what you type after <code>ollama run</code>)</li>
+      <li>The parameter count</li>
+      <li>The file size</li>
+      <li>A short description of what it is good at</li>
+      <li>Example commands</li>
+    </ul>
+
+    <p>You do not need an account to browse or download. Everything in the library is free to run locally.</p>
+
+    <p>To download a model without starting a conversation, use <code>pull</code>:</p>
+
+    <pre><code>ollama pull phi3.5</code></pre>
+
+    <p>This downloads the model so it is ready the next time you run it. <code>ollama run</code> does the same thing &mdash; it pulls the model first if needed, then starts chatting.</p>
+
+    <h2>A starter list: copy and paste these</h2>
+
+    <p>Here are four beginner-friendly models to try, in order. Each command below downloads the model (if you do not have it) and starts a chat.</p>
+
+    <h3>1. llama3.2 (3 billion parameters) &mdash; the friendly all-rounder</h3>
+
+    <p>About 2 GB. Fast. Good for emails, short summaries, everyday questions.</p>
+
+    <pre><code>ollama run llama3.2</code></pre>
+
+    <p>Try asking: <em>"Rewrite this email to sound polite but firm: [paste your draft]"</em></p>
+
+    <p>When you are done, type <code>/bye</code>.</p>
+
+    <h3>2. phi3.5 (3.8 billion parameters) &mdash; quick and capable</h3>
+
+    <p>About 2 GB. Made by Microsoft. Strong for its size, good at reasoning and coding help.</p>
+
+    <pre><code>ollama run phi3.5</code></pre>
+
+    <p>Try asking: <em>"Explain how a mortgage works in three sentences."</em></p>
+
+    <h3>3. qwen2.5 (7 billion parameters) &mdash; stronger writing</h3>
+
+    <p>About 4.7 GB. Good for stories, longer articles, and non-English languages.</p>
+
+    <pre><code>ollama run qwen2.5</code></pre>
+
+    <p>Try asking: <em>"Write a 300-word product description for a handmade wooden cutting board."</em></p>
+
+    <h3>4. llama3.1 (8 billion parameters) &mdash; step up in reasoning</h3>
+
+    <p>About 4.9 GB. Better at following multi-step instructions and spotting mistakes.</p>
+
+    <pre><code>ollama run llama3.1</code></pre>
+
+    <p>Try asking: <em>"Here are two versions of a refund policy. List three differences between them: [paste both]"</em></p>
+
+    <p>If any of these feel slow on your computer, go back to #1 or #2. If they feel instant and you want smarter answers, try #3 or #4.</p>
+
+    <h2>Your first week with models: a simple plan</h2>
+
+    <ul>
+      <li><strong>Day 1:</strong> Run <code>llama3.2</code>. Ask it one question you would normally type into a search engine.</li>
+      <li><strong>Day 2:</strong> Ask it to rewrite something you wrote (an email, a message, a paragraph).</li>
+      <li><strong>Day 3:</strong> Try <code>phi3.5</code> for a reasoning question ("explain this topic like I'm five").</li>
+      <li><strong>Day 4:</strong> Try <code>qwen2.5</code> if you have 8 GB of RAM or more.</li>
+      <li><strong>Day 5:</strong> Run <code>ollama list</code>, remove any model you did not like, and save your favorite draft to your <code>AI-Drafts</code> folder.</li>
+    </ul>
+
+    <p>After that, you know more about local AI than most people. Move on to <strong>Private Drafting</strong> (<a href="private-drafting.html">read it here</a>) when you are ready.</p>
+
+    <h2>How to download and try models, step by step</h2>
+
+    <ol>
+      <li>Open your terminal.</li>
+      <li>Type <code>ollama run &lt;modelname&gt;</code> and press Enter. Example:</li>
+    </ol>
+
+    <pre><code>ollama run llama3.2</code></pre>
+
+    <ol start="3">
+      <li>Wait for the download bar to finish. First time is the slowest.</li>
+      <li>When you see <code>&gt;&gt;&gt; Send a message (/? for help)</code>, type your question and press Enter.</li>
+      <li>Read the answer. Ask follow-up questions in the same session.</li>
+      <li>Type <code>/bye</code> and press Enter to return to your normal prompt.</li>
+      <li>Run <code>ollama list</code> to see every model you have downloaded:</li>
+    </ol>
+
+    <pre><code>ollama list</code></pre>
+
+    <ol start="8">
+      <li>To delete a model and free space:</li>
+    </ol>
+
+    <pre><code>ollama rm llama3.2</code></pre>
+
+    <p>Replace <code>llama3.2</code> with the model you want to remove.</p>
+
+    <h2>Matching models to tasks</h2>
+
+    <p>Here is a plain-English task guide:</p>
+
+    <table>
+      <tr><th>Task</th><th>Suggested model</th><th>Why</th></tr>
+      <tr><td>Quick email reply</td><td>llama3.2, phi3.5</td><td>Small, fast, cheap to run</td></tr>
+      <tr><td>Polishing your own writing</td><td>llama3.2, qwen2.5</td><td>Good sense of tone</td></tr>
+      <tr><td>Summarizing a meeting page</td><td>llama3.2, llama3.1</td><td>Fits the context easily</td></tr>
+      <tr><td>Short story or blog post</td><td>qwen2.5, llama3.1</td><td>Stronger creative writing</td></tr>
+      <tr><td>Explaining a complex topic</td><td>llama3.1, phi3.5</td><td>Better reasoning</td></tr>
+      <tr><td>Help with code or scripts</td><td>phi3.5, llama3.1</td><td>Trained on programming text</td></tr>
+      <tr><td>Long document (many pages)</td><td>Any model, in chunks</td><td>Split the document into parts</td></tr>
+    </table>
+
+    <p>You do not need a different model for every task. One or two models cover 90 percent of beginner work.</p>
+
+    <h2>Non-English languages</h2>
+
+    <p>If you write in a language other than English, qwen2.5 and llama-family models both support many languages. Try your language with:</p>
+
+    <pre><code>ollama run qwen2.5</code></pre>
+
+    <p>Ask a question in your language and see how it answers. If the results are good, you are set. If they feel off, try a different model or ask the model to reply in your language explicitly:</p>
+
+    <pre><code>Answer in Spanish: ¿Cómo estás hoy?</code></pre>
+
+    <h2>Multimodal models (images)</h2>
+
+    <p>Some Ollama models can look at images as well as read text. These are called multimodal or vision models. Examples include <code>llava</code> and <code>bakllava</code>. As a beginner, you do not need these right away. If you ever want to describe a photo or read text from an image offline, come back to this section and search the Ollama library for vision models.</p>
+
+    <h2>Keeping your model library tidy</h2>
+
+    <p>Models take disk space. A habit worth building:</p>
+
+    <ul>
+      <li>Every few months, run <code>ollama list</code>.</li>
+      <li>Delete models you have not used in a while with <code>ollama rm &lt;name&gt;</code>.</li>
+      <li>Before downloading a big model (13B+), confirm you have enough free disk space. On Windows, open File Explorer and look at "Free space" on your C: drive. On Mac, choose Apple menu &gt; System Settings &gt; General &gt; Storage. On Linux, type <code>df -h</code> in the terminal.</li>
+    </ul>
+
+    <h2>What to expect: speed and quality</h2>
+
+    <p>Local models are not as fast or as polished as the big public chatbots you may have used. That is the trade-off for privacy. On a modest laptop:</p>
+
+    <ul>
+      <li>A 3B model answers a short question in a few seconds.</li>
+      <li>A 7B model takes five to fifteen seconds for a paragraph.</li>
+      <li>The first answer after starting Ollama can take longer because the model loads into memory. Later answers are faster.</li>
+    </ul>
+
+    <p>Quality is impressive for everyday writing, but local models can make mistakes, invent facts, or miss nuance. Always read what the model writes before you use it, especially for anything important.</p>
+
+    <h2>Your model-selection checklist</h2>
+
+    <p>Print this or copy it into a notes app.</p>
+
+    <ul>
+      <li>&#10003; I know how much RAM my computer has.</li>
+      <li>&#10003; I downloaded and tried <code>llama3.2</code>.</li>
+      <li>&#10003; I downloaded and tried <code>phi3.5</code>.</li>
+      <li>&#10003; I tried <code>qwen2.5</code> if I have 8 GB of RAM or more.</li>
+      <li>&#10003; I typed <code>ollama list</code> to see my downloaded models.</li>
+      <li>&#10003; I removed at least one model I do not need with <code>ollama rm</code>.</li>
+      <li>&#10003; I tested one writing task (email, summary, or story).</li>
+      <li>&#10003; I confirmed the model works with my Wi-Fi turned off.</li>
+    </ul>
+
+    <h2>What comes next</h2>
+
+    <p>You have Ollama installed and a few models you like. The next guide, <strong>Private Drafting</strong> (<a href="private-drafting.html">read it here</a>), shows you how to use these models for real writing projects &mdash; letters, blog posts, client emails, book drafts &mdash; without creating an account and without sending anything to the cloud. After that, <strong>Backing Up Your Local AI</strong> shows you how to keep copies of your models so you never lose them.</p>
+
+    <p>Take your time trying models. There is no cost per message, no subscription, and no one watching. Your AI stays on your computer.</p>
+
+    <hr>
+
+    <p class="small-note"><strong>About Asdale Dynamics, LLC</strong><br>
+    This guide is published by Asdale Dynamics, LLC (Indiana, formed October 2026), founded by Dylan Asdale, a registered nurse turned AI author. Dylan writes <em>The Massive AI Manual</em> and runs dylanasdale.github.io, explaining AI "like a friend would": plain English, step by step, never condescending. This guide is educational material about running software locally. It is not medical advice.</p>
+
+  </article>
+</div>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Asdale Dynamics, LLC</p>
+  <p>Part of <em>The Massive AI Manual</em> series &middot; dylanasdale.github.io</p>
+</footer>
+
+</body>
+</html>

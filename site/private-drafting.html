@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Private drafting &mdash; Running AI Fully Offline | Asdale Dynamics, LLC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>3. Private Drafting</h1>
+  <p>Write emails, letters, and drafts with your local AI &mdash; no accounts, nothing uploaded</p>
+  <p><a href="index.html">&larr; Back to the manual</a> &middot; <a href="#">Asdale Dynamics, LLC</a> &middot; Indiana, formed October 2026</p>
+</header>
+
+<nav class="nav">
+  <a href="index.html">Home</a>
+  <a href="ollama-setup.html">1. Ollama setup</a>
+  <a href="model-selection.html">2. Model selection</a>
+  <a href="private-drafting.html">3. Private drafting</a>
+  <a href="backups.html">4. Backups</a>
+</nav>
+
+<div class="container">
+  <article>
+
+    <h1>Private Drafting with Your Local AI</h1>
+
+    <p><strong>Written for beginners by Asdale Dynamics, LLC</strong><br>
+    Part of <em>The Massive AI Manual</em> series &mdash; AI explained like a friend would: plain English, step by step, never condescending.</p>
+
+    <h2>What this guide is for</h2>
+
+    <p>You have Ollama installed. You have a model or two downloaded. Now you want to actually use the AI for real writing: emails, letters, blog posts, client messages, book drafts, social media captions, meeting notes, and more. You want to do it without creating an account, without typing your personal details into a website, and without wondering who can read what you write.</p>
+
+    <p>This guide shows you how to draft privately with Ollama, from opening a conversation to saving your finished text. It assumes you are not technical. If you can copy, paste, and save a file, you can do everything here.</p>
+
+    <h2>Why draft locally</h2>
+
+    <p>When you use a public chatbot, your prompt travels over the internet to a company's servers. That company may store your message, use it to train future models, or share it with vendors. You usually cannot see exactly what happens to it, and you cannot truly delete it.</p>
+
+    <p>With Ollama running locally:</p>
+
+    <ul>
+      <li>Your prompt never leaves your computer.</li>
+      <li>The model's answer is generated on your machine.</li>
+      <li>No account is required.</li>
+      <li>No email address, phone number, or credit card is ever collected.</li>
+      <li>You can unplug the internet and keep writing.</li>
+    </ul>
+
+    <p>This matters for personal letters, health-related writing, client work, unfinished book drafts, or anything you would not want posted on a public bulletin board.</p>
+
+    <h2>What local AI is good at &mdash; and what it is not</h2>
+
+    <p>Local models are strong at:</p>
+
+    <ul>
+      <li>Rewriting sentences to sound friendlier, firmer, or more professional</li>
+      <li>Summarizing notes you wrote</li>
+      <li>Turning bullet points into a full email</li>
+      <li>Suggesting subject lines or titles</li>
+      <li>Checking whether a paragraph is easy to read</li>
+      <li>Brainstorming ideas for a story or blog post</li>
+      <li>Formatting text into lists, tables, or markdown</li>
+    </ul>
+
+    <p>Local models are not:</p>
+
+    <ul>
+      <li>A replacement for your judgment. Always read the output before you send or publish it.</li>
+      <li>Able to browse the internet or look up current events unless you paste the information in first.</li>
+      <li>Perfect at facts. They can invent dates, names, or details. Treat them as a writing assistant, not a reference librarian.</li>
+      <li>Medical, legal, or financial advisors. If you are drafting something related to health, law, or money, show it to a qualified professional before you act on it.</li>
+    </ul>
+
+    <h2>Starting a private drafting session</h2>
+
+    <p>Open your terminal and run a model. For everyday writing, <code>llama3.2</code> or <code>phi3.5</code> are good starting choices:</p>
+
+    <pre><code>ollama run phi3.5</code></pre>
+
+    <p>Wait for the prompt:</p>
+
+    <pre><code>&gt;&gt;&gt; Send a message (/? for help)</code></pre>
+
+    <p>Now type what you want help with. Here is a first example:</p>
+
+    <pre><code>Help me write a polite email to my landlord asking for a repair. The kitchen faucet leaks. Keep it short and friendly.</code></pre>
+
+    <p>Press Enter. The model drafts an email right there in your terminal. Read it. If it is too formal, say:</p>
+
+    <pre><code>Make it sound more casual, like I'm texting a neighbor.</code></pre>
+
+    <p>Press Enter again. The model revises it in the same conversation. It remembers what you said earlier in this session, so you can keep refining.</p>
+
+    <p>When you have a draft you like, you need to get it out of the terminal and into a file. The easiest way is to select the text with your mouse, copy it (Ctrl + C on Windows/Linux, Command + C on Mac), and paste it into a text editor:</p>
+
+    <ul>
+      <li><strong>Windows:</strong> Notepad, Notepad++, or VS Code</li>
+      <li><strong>Mac:</strong> TextEdit (choose Format &gt; Make Plain Text) or Notes</li>
+      <li><strong>Linux:</strong> gedit, Kate, nano, or VS Code</li>
+    </ul>
+
+    <p>Save the file with a clear name, like <code>landlord-email-draft.txt</code>.</p>
+
+    <p>To end the session, type:</p>
+
+    <pre><code>/bye</code></pre>
+
+    <h2>Copying text out of the terminal</h2>
+
+    <p>Terminals can be finicky with copying. Here is how to do it reliably:</p>
+
+    <ul>
+      <li><strong>Windows Command Prompt or PowerShell:</strong> Click the icon in the top-left corner of the window, choose <strong>Edit &gt; Mark</strong>, select the text with your mouse, press Enter to copy. Or right-click the selected text and choose <strong>Copy</strong>. In newer Windows Terminal, just select with the mouse and press Ctrl + Shift + C.</li>
+      <li><strong>Mac Terminal:</strong> Select the text with your mouse, then press Command + C. Or choose Edit &gt; Copy from the menu.</li>
+      <li><strong>Linux:</strong> Select the text with your mouse; it is often copied automatically. Press Ctrl + Shift + C to be sure, or right-click and choose Copy.</li>
+    </ul>
+
+    <p>If the terminal only shows part of a long answer, ask the model to break its reply into chunks, or ask it to write directly to a file using the method below.</p>
+
+    <h2>Saving drafts directly to a file</h2>
+
+    <p>Copying and pasting works, but for longer drafts it is easier to save straight to a file. Ollama does not have a built-in "save to file" button, but you can use your terminal to send a prompt and save the answer.</p>
+
+    <h3>On Mac and Linux</h3>
+
+    <p>The terminal has a command called <code>curl</code> that can talk to Ollama directly. Ollama runs a small web server on your computer at <code>http://localhost:11434</code>. You can send it a prompt and save the reply to a file.</p>
+
+    <p>Create a file named <code>prompt.txt</code> with your request:</p>
+
+    <pre><code>Write a thank-you note to a client who hired me for a photography project. Keep it warm and under 150 words.</code></pre>
+
+    <p>Then run:</p>
+
+    <pre><code>curl http://localhost:11434/api/generate -d "{
+  \"model\": \"phi3.5\",
+  \"prompt\": \"$(cat prompt.txt)\",
+  \"stream\": false
+}" | grep -o '"response":"[^"]*"' | sed 's/"response":"//;s/"$//' &gt; thank-you-note.txt</code></pre>
+
+    <p>Open <code>thank-you-note.txt</code> in your text editor. The model's answer is saved there.</p>
+
+    <p>That command looks intimidating, but you only need to change two things:</p>
+
+    <ol>
+      <li><code>"model": "phi3.5"</code> &mdash; use whichever model you like.</li>
+      <li>The text inside <code>prompt.txt</code> &mdash; your actual request.</li>
+    </ol>
+
+    <p>Save the whole command in a file named <code>draft.sh</code> so you can reuse it:</p>
+
+    <pre><code>bash draft.sh</code></pre>
+
+    <h3>On Windows</h3>
+
+    <p>PowerShell has a similar approach. Create <code>prompt.txt</code>, then run:</p>
+
+    <pre><code>$body = @{ model = "phi3.5"; prompt = (Get-Content prompt.txt -Raw); stream = $false } | ConvertTo-Json
+Invoke-RestMethod -Uri http://localhost:11434/api/generate -Method Post -Body $body -ContentType "application/json" | Select-Object -ExpandProperty response | Out-File -FilePath thank-you-note.txt -Encoding utf8</code></pre>
+
+    <p>Open <code>thank-you-note.txt</code> in Notepad to read the draft.</p>
+
+    <h3>A simpler Windows option</h3>
+
+    <p>If the PowerShell command feels like too much, there is nothing wrong with copy and paste. Many beginners draft in the terminal and paste into Notepad. Use whichever method feels comfortable.</p>
+
+    <h2>Prompting: how to ask for what you want</h2>
+
+    <p>The model does not know what you need unless you tell it. Good prompts include four ingredients:</p>
+
+    <ol>
+      <li><strong>Who you are writing to</strong> (a landlord, a client, a friend, a blog reader)</li>
+      <li><strong>What you want</strong> (an email, a letter, a summary, a social media post)</li>
+      <li><strong>Tone</strong> (friendly, formal, apologetic, enthusiastic)</li>
+      <li><strong>Length</strong> (short, one paragraph, 300 words, under 100 words)</li>
+    </ol>
+
+    <h3>Example: asking for a rewrite</h3>
+
+    <p>You wrote a rough email to a client and want it polished. Paste your draft into the prompt:</p>
+
+    <pre><code>Rewrite this email to sound professional and kind. The client paid late. Ask them to pay by Friday without being rude:
+
+"hey sorry about the invoice i know youre busy can u pay soon thx"</code></pre>
+
+    <p>The model might return:</p>
+
+    <pre><code>Subject: Invoice reminder
+
+Hi [Client Name],
+
+I hope you're doing well. I'm writing to follow up on the invoice sent on [date], which is now past due. Could you please arrange payment by this Friday?
+
+Let me know if you have any questions or if there is an issue I can help with.
+
+Best regards,
+[Your Name]</code></pre>
+
+    <h3>Example: turning notes into a message</h3>
+
+    <p>You took messy notes after a meeting. Turn them into a clear update email:</p>
+
+    <pre><code>Turn these meeting notes into a short update email for the team:
+
+- Met with the printer on Tuesday
+- They need the final files by next Monday
+- Paper stock is available in white or cream
+- Cost is $240, deposit already paid
+- Need someone to approve the proof</code></pre>
+
+    <h3>Example: writing from scratch</h3>
+
+    <pre><code>Write a 200-word blog post about why I keep a paper planner. Tone: warm and personal. Audience: other people who feel overwhelmed by apps.</code></pre>
+
+    <h2>Refining a draft in the same session</h2>
+
+    <p>The model remembers what you said earlier in the current Ollama session. Use that. If the first draft is too long:</p>
+
+    <pre><code>Make it half as long.</code></pre>
+
+    <p>Too stiff:</p>
+
+    <pre><code>Sound more like a real person talking, less like a robot.</code></pre>
+
+    <p>Missing something:</p>
+
+    <pre><code>Add a sentence offering to answer questions.</code></pre>
+
+    <p>Wrong audience:</p>
+
+    <pre><code>Rewrite this for a customer who is not technical.</code></pre>
+
+    <p>Each time, the model builds on the previous draft. When you are happy, copy the final version into your text editor and save it.</p>
+
+    <h2>Keeping drafts organized</h2>
+
+    <p>Create one folder for your local AI drafts. On your computer, make a folder like:</p>
+
+    <ul>
+      <li><strong>Windows:</strong> <code>C:\Users\&lt;YourName&gt;\Documents\AI-Drafts</code></li>
+      <li><strong>Mac:</strong> <code>/Users/&lt;YourName&gt;/Documents/AI-Drafts</code></li>
+      <li><strong>Linux:</strong> <code>/home/&lt;YourName&gt;/Documents/AI-Drafts</code></li>
+    </ul>
+
+    <p>Inside it, keep subfolders by project:</p>
+
+    <pre><code>AI-Drafts/
+  Clients/
+  Personal/
+  Book/
+  Blog/
+  Templates/</code></pre>
+
+    <p>Name files with dates so you can find them later:</p>
+
+    <pre><code>2026-01-15 landlord-faucet-email.txt
+2026-01-16 client-thank-you-note.txt
+2026-01-17 blog-paper-planner-draft.txt</code></pre>
+
+    <h2>Working with sensitive information</h2>
+
+    <p>This is the reason to run AI locally. You can paste details you would never put in a public chatbot:</p>
+
+    <ul>
+      <li>A client's project description (without their name, if you want to be extra careful)</li>
+      <li>A draft of a personal letter about health or family matters</li>
+      <li>Notes from a shift at work (change names first, just in case)</li>
+      <li>A draft resignation letter or negotiation email</li>
+    </ul>
+
+    <p>Even though everything stays on your computer, practice good habits:</p>
+
+    <ul>
+      <li>Do not type actual passwords, credit card numbers, or Social Security numbers into the model.</li>
+      <li>If you are writing about real people, consider changing names and identifying details in the draft you paste in.</li>
+      <li>Remember that anything you type is stored only on your computer, but your computer itself should be protected with a password or login.</li>
+    </ul>
+
+    <p>This guide is educational. It is not medical advice, legal advice, or financial advice. If you are drafting something related to health, law, or money, have a qualified professional review it before you act.</p>
+
+    <h2>A real example: drafting a client email end to end</h2>
+
+    <p>Here is a full beginner walkthrough. Imagine you are a freelance photographer, and a client wants to reschedule a shoot.</p>
+
+    <ol>
+      <li>Start Ollama:</li>
+    </ol>
+
+    <pre><code>ollama run llama3.2</code></pre>
+
+    <ol start="2">
+      <li>Paste your request:</li>
+    </ol>
+
+    <pre><code>Write a friendly email to a wedding client. They want to move their shoot from next Saturday to the following Sunday. I still have availability. Ask them to confirm the new time and remind them the deposit is already paid. Keep it under 120 words.</code></pre>
+
+    <ol start="3">
+      <li>Read the draft. It might look like:</li>
+    </ol>
+
+    <pre><code>Hi [Client Name],
+
+Thanks for reaching out. I can move your shoot to the following Sunday &mdash; I have availability that day.
+
+Please let me know if that new time works for you, and I'll update the calendar. Your deposit is already paid, so nothing else is needed on that end.
+
+Looking forward to it!
+
+[Your Name]</code></pre>
+
+    <ol start="4">
+      <li>Refine:</li>
+    </ol>
+
+    <pre><code>Add a line asking for their phone number in case of weather changes.</code></pre>
+
+    <ol start="5">
+      <li>Copy the final version into a text editor, save it as <code>2026-01-20 wedding-reschedule-email.txt</code> in your <code>AI-Drafts/Clients</code> folder, and type <code>/bye</code> to end the session.</li>
+    </ol>
+
+    <p>You drafted a real client message without creating an account, without uploading anything, and with no one but you seeing the words.</p>
+
+    <h2>Prompt templates to copy and paste</h2>
+
+    <p>Save these in a notes file and fill in the blanks:</p>
+
+    <p><strong>Rewrite for tone:</strong></p>
+
+    <pre><code>Rewrite the following to sound [friendly / professional / apologetic / enthusiastic]. Keep it under [100] words:
+
+"[paste your draft]"</code></pre>
+
+    <p><strong>Turn notes into a message:</strong></p>
+
+    <pre><code>Turn these notes into a [email / letter / message] for [who]. Include [key detail 1] and [key detail 2]. Tone: [tone].
+
+[paste your notes]</code></pre>
+
+    <p><strong>Summarize:</strong></p>
+
+    <pre><code>Summarize the following in [three bullet points]. Use plain language:
+
+"[paste text]"</code></pre>
+
+    <p><strong>Write from scratch:</strong></p>
+
+    <pre><code>Write a [length] [email / letter / post] to [who] about [topic]. Tone: [tone].</code></pre>
+
+    <p><strong>Simplify:</strong></p>
+
+    <pre><code>Rewrite the following so an eighth-grader can understand it:
+
+"[paste text]"</code></pre>
+
+    <h2>More worked examples</h2>
+
+    <p>Here are three additional situations beginners commonly face, with the exact kind of prompt to use.</p>
+
+    <h3>Example A: A difficult conversation with a neighbor</h3>
+
+    <p>You need to ask a neighbor to park their car so it does not block your driveway. You want to be firm but keep things friendly.</p>
+
+    <pre><code>Write a short, friendly note to a neighbor. Ask them not to park in front of my driveway because I need to get in and out for work. Offer to talk if there is a problem. Keep it under 80 words.</code></pre>
+
+    <h3>Example B: Turning a rough idea into a blog post</h3>
+
+    <p>You have a half-written idea about gardening and want structure.</p>
+
+    <pre><code>I want to write a blog post about growing tomatoes in containers. Create an outline with an introduction, four sections, and a conclusion. Then write the introduction in a warm, encouraging tone. Keep the introduction under 120 words.</code></pre>
+
+    <p>Save the outline and introduction as separate files, then work through the sections one at a time in new sessions.</p>
+
+    <h3>Example C: Summarizing a long article you wrote</h3>
+
+    <p>You wrote a long newsletter draft and want a short version for social media.</p>
+
+    <pre><code>Summarize the following text into three short paragraphs suitable for a Facebook post. Keep the tone upbeat:
+
+[paste your newsletter text]</code></pre>
+
+    <h2>Building a personal template library</h2>
+
+    <p>Save the prompts that work well for you in a file named <code>prompt-templates.txt</code> inside your <code>AI-Drafts</code> folder. Over time you will build a small library you can reuse:</p>
+
+    <pre><code>EMAIL-REQUEST: Rewrite the following to sound polite and professional. Keep it under 100 words:
+
+"[draft]"
+
+SUMMARY: Summarize the following in three bullet points, plain language:
+
+"[text]"
+
+BLOG-INTRO: Write a warm, encouraging introduction for a blog post about [topic]. Under 120 words.</code></pre>
+
+    <p>When you need a draft, open this file, copy the right template, paste in your content, and send it to Ollama. Templates save you from typing the same instructions over and over.</p>
+
+    <h2>Keeping versions of your drafts</h2>
+
+    <p>AI drafts improve as you refine them, but sometimes you like an earlier version better. Keep simple version numbers in your filenames:</p>
+
+    <pre><code>2026-01-15 landlord-email-v1.txt
+2026-01-15 landlord-email-v2.txt
+2026-01-15 landlord-email-final.txt</code></pre>
+
+    <p>Storage is cheap, and text files are tiny. Keeping versions means you can always go back if a revision takes the draft in a direction you do not like.</p>
+
+    <h2>Reading the model's output critically</h2>
+
+    <p>Local models are writing assistants, not authorities. Before you use anything the model writes:</p>
+
+    <ul>
+      <li>Read every word. Does it say what you meant?</li>
+      <li>Check names, dates, and numbers. Models can invent them.</li>
+      <li>Make sure the tone fits the person you are writing to.</li>
+      <li>Remove anything that does not sound like you.</li>
+    </ul>
+
+    <p>The model's job is to give you a starting point. Your job is to decide what stays and what goes.</p>
+
+    <h2>When to ask a human instead of the AI</h2>
+
+    <p>Some things should not be drafted by AI alone, or at all:</p>
+
+    <ul>
+      <li>Legal documents (contracts, wills, leases): have a lawyer review.</li>
+      <li>Medical or health-related decisions: talk to a qualified healthcare professional.</li>
+      <li>Financial or tax decisions: talk to an accountant or financial advisor.</li>
+      <li>Anything where getting it wrong could hurt someone: pause and ask a person you trust.</li>
+    </ul>
+
+    <p>This guide is educational material. It is not medical, legal, or financial advice.</p>
+
+    <h2>Your private drafting checklist</h2>
+
+    <ul>
+      <li>&#10003; I ran <code>ollama run &lt;model&gt;</code> and had a conversation.</li>
+      <li>&#10003; I copied a draft out of the terminal and saved it as a text file.</li>
+      <li>&#10003; I used at least one prompt template from this guide.</li>
+      <li>&#10003; I refined a draft by asking the model to change tone or length.</li>
+      <li>&#10003; I created an <code>AI-Drafts</code> folder and saved at least two files in it.</li>
+      <li>&#10003; I drafted something I would not paste into a public chatbot.</li>
+      <li>&#10003; I read the final draft myself before using it.</li>
+      <li>&#10003; I know that this guide is educational, not professional advice.</li>
+    </ul>
+
+    <h2>What comes next</h2>
+
+    <p>You can now write privately on your own computer. The final guide in this series, <strong>Backing Up Your Local AI</strong> (<a href="backups.html">read it here</a>), shows you how to save copies of your Ollama models and your drafts so you never lose them, even if your computer breaks or you reinstall everything.</p>
+
+    <p>Take your time. There is no per-message fee, no subscription, and no one watching what you type. Your words stay yours.</p>
+
+    <hr>
+
+    <p class="small-note"><strong>About Asdale Dynamics, LLC</strong><br>
+    This guide is published by Asdale Dynamics, LLC (Indiana, formed October 2026), founded by Dylan Asdale, a registered nurse turned AI author. Dylan writes <em>The Massive AI Manual</em> and runs dylanasdale.github.io, explaining AI "like a friend would": plain English, step by step, never condescending. This guide is educational material about running software locally. It is not medical, legal, or financial advice.</p>
+
+  </article>
+</div>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Asdale Dynamics, LLC</p>
+  <p>Part of <em>The Massive AI Manual</em> series &middot; dylanasdale.github.io</p>
+</footer>
+
+</body>
+</html>
